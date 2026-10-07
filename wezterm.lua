@@ -27,6 +27,8 @@ return {
 
   keys = {
     -- Mac-native feeling
+    { key = "c", mods = "CMD", action = act.CopyTo("Clipboard") },
+    { key = "v", mods = "CMD", action = act.PasteFrom("Clipboard") },
     { key = "t", mods = "CMD", action = act.SpawnTab("CurrentPaneDomain") },
     { key = "w", mods = "CMD", action = act.CloseCurrentTab({ confirm = true }) },
     { key = "f", mods = "CMD", action = act.Search("CurrentSelectionOrEmptyString") },
