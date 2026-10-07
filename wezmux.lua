@@ -81,6 +81,7 @@ config.keys = {
   -- ── AZERTY characters (kept from dotfiles) ───────────────────────────
   { key = 'l', mods = 'ALT|SHIFT', action = act.SendString('|') },
   { key = 'n', mods = 'ALT',       action = act.SendString('~') },
+  { key = '/', mods = 'ALT|SHIFT', action = act.SendString('\\') },
 
   -- Reload config (handy when editing this file)
   { key = 'r', mods = 'SUPER|SHIFT', action = act.ReloadConfiguration },
