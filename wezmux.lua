@@ -10,6 +10,19 @@ config.color_scheme = 'Catppuccin Mocha'
 config.window_background_opacity = 0.9
 config.macos_window_background_blur = 20
 
+-- Native macOS title bar (traffic lights): paint it solid with the color
+-- scheme background. Without the last flag it shows the translucent window
+-- (and the desktop) through it because of window_background_opacity above.
+config.window_decorations = 'TITLE | RESIZE | MACOS_USE_BACKGROUND_COLOR_AS_TITLEBAR_COLOR'
+
+-- macOS colors the title text from the *system* appearance (black in Light
+-- mode), not from the bar color, so it is unreadable on the dark bar.
+-- Wezmux can't force a dark title bar from config, so blank the title text;
+-- the sidebar already shows which workspace/pane is active.
+wezterm.on('format-window-title', function()
+  return ''
+end)
+
 config.hide_tab_bar_if_only_one_tab = true
 
 -- ── Wezmux sidebar ─────────────────────────────────────────────────────
