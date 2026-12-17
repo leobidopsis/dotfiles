@@ -3,14 +3,15 @@ set -euo pipefail
 
 echo "🍺 Installing Homebrew..."
 
-# Install Homebrew
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+# Install Homebrew (skip if already there, so the script can be re-run)
+if [[ ! -x /opt/homebrew/bin/brew ]]; then
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
 
-# Set up Homebrew environment
+# Set up Homebrew environment for this script.
+# No need to touch ~/.bash_profile: the dotfiles version already puts
+# /opt/homebrew/bin on PATH.
 eval "$(/opt/homebrew/bin/brew shellenv)"
-
-# Add Homebrew to shell profile
-echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.bash_profile
 
 # Check if Homebrew is installed
 if ! command -v brew &> /dev/null; then

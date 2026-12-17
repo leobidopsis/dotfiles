@@ -4,7 +4,8 @@ set -euo pipefail
 echo "🛠️  Installing additional utilities..."
 
 echo "📦 Installing ble.sh (bash line editor)..."
-git clone https://github.com/akinomyoga/ble.sh.git /tmp/blesh-build
+rm -rf /tmp/blesh-build  # leftover from an interrupted run would make clone fail
+git clone --recursive --depth 1 --shallow-submodules https://github.com/akinomyoga/ble.sh.git /tmp/blesh-build
 cd /tmp/blesh-build
 make
 make install PREFIX=~/.local

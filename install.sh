@@ -23,6 +23,10 @@ chmod +x "$INSTALL_DIR"/*.sh
 echo "📦 Step 1/9: Installing Homebrew..."
 bash "$INSTALL_DIR/01_install_homebrew.sh"
 
+# Each step runs as its own child process, so the brew PATH set inside step 1
+# dies with it. Load it here: install.sh exports PATH to every later step.
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
 echo "🍺 Step 2/9: Installing Homebrew packages..."
 bash "$INSTALL_DIR/02_install_brew_formulae_and_casks.sh"
 
