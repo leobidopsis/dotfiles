@@ -13,5 +13,5 @@ if [ -f "$HOME/.cargo/env" ]; then
   . "$HOME/.cargo/env"
 fi
 
-# Added by Antigravity
-export PATH="/Users/lstrouk/.antigravity/antigravity/bin:$PATH"
+# Login for living-models-research bigrun/br
+export BIGRUN_LOGIN=lstrouk

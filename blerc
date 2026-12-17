@@ -23,7 +23,7 @@ ble-face git_icon:='fg=magenta,bold'
 # Turn off "transient" trimming so old prompts stick around
 bleopt prompt_ps1_transient=
 bleopt prompt_rps1_transient=
-                                                           	
+
 # Use Starship for the *edit-mode* prompt by exporting PS1/RPS1 (ble.sh uses your PS1 environment variable for the prompt you see while typing)
 export PS1='$(starship module character)'
 export RPS1='$(starship module time)'
